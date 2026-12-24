@@ -90,3 +90,14 @@ supabase/
 npm run typecheck   # tsc --noEmit
 npm start           # expo start
 ```
+
+## Prévia no App Studio
+
+O Desafios usa o próprio projeto Supabase e os identificadores `com.jeferson.desafios` de Android e iOS. Para gerar a prévia a partir da raiz do projeto, configure a URL e a chave publicável de `.env.example` em `.env.local`, com `EXPO_PUBLIC_USE_SUPABASE=true` e `EXPO_PUBLIC_ENV=preview`.
+
+```bash
+npm ci
+STUDIO_WEB_BASE=/studio/preview/desafios npm run web:studio
+```
+
+A pasta `dist-studio/` é lida pelo App Studio. O APK interno pode ser gerado com a configuração Android do Studio. Para distribuição assinada com credenciais próprias, o projeto continua oferecendo os perfis `preview` e `production` do EAS.
