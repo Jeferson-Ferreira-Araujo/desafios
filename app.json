@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Desafios",
+    "slug": "desafios-compartilhados",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "desafios",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#F3F5F7",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jeferson.desafios"
+    },
+    "android": {
+      "package": "com.jeferson.desafios",
+      "adaptiveIcon": {
+        "backgroundColor": "#2EA65A"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O app usa a câmera para você transmitir seu desafio ao vivo.",
+          "microphonePermission": "O app usa o microfone para o áudio da sua transmissão ao vivo.",
+          "recordAudioAndroid": true
+        }
+      ],
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#2EA65A"
+        }
+      ]
+    ]
+  }
+}
