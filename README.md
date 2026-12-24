@@ -101,3 +101,5 @@ STUDIO_WEB_BASE=/studio/preview/desafios npm run web:studio
 ```
 
 A pasta `dist-studio/` é lida pelo App Studio. O APK interno pode ser gerado com a configuração Android do Studio. Para distribuição assinada com credenciais próprias, o projeto continua oferecendo os perfis `preview` e `production` do EAS.
+
+Com o Supabase habilitado, a entrada do app solicita e-mail e senha. Se o cadastro exigir confirmação, o app aguarda a validação antes de iniciar a configuração do perfil. No Supabase, configure a **Site URL** para a origem publicada do Desafios e inclua a URL exata da prévia até `/studio/preview/desafios/` em **Redirect URLs**. Para enviar e-mails de confirmação ao público, configure um provedor SMTP no projeto.
