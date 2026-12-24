@@ -28,7 +28,7 @@ interface SessionState {
     avatarEmoji: string;
   }) => Promise<void>;
   signInWithPassword: (email: string, password: string) => Promise<void>;
-  signUpWithEmail: (email: string, password: string) => Promise<void>;
+  signUpWithEmail: (email: string, password: string, redirectTo?: string) => Promise<"signed-in" | "confirm-email">;
   signOut: () => Promise<void>;
 
   toggleInterest: (categoryId: string) => void;
@@ -152,26 +152,32 @@ export const useSession = create<SessionState>()(
         }
       },
 
-      signUpWithEmail: async (email, password) => {
+      signUpWithEmail: async (email, password, redirectTo) => {
         set({ authBusy: true });
         try {
-          const current = get().authKind;
-          if (current === 'anonymous') {
-            // link email/password to the existing anonymous account
-            const { error } = await supabase.auth.updateUser({ email, password });
+          if (get().authKind === 'anonymous') {
+            const { data, error } = await supabase.auth.updateUser(
+              { email, password },
+              { emailRedirectTo: redirectTo },
+            );
             if (error) throw error;
+            if (data.user?.email !== email || data.user.is_anonymous) return 'confirm-email';
             set({ authKind: 'email' });
-          } else {
-            const { data, error } = await supabase.auth.signUp({ email, password });
-            if (error) throw error;
-            const profile = await backend.getMyProfile();
-            set({
-              userId: data.user?.id ?? null,
-              authKind: 'email',
-              profile,
-              onboardingComplete: Boolean(profile?.displayName),
-            });
+            return 'signed-in';
           }
+          const { data, error } = await supabase.auth.signUp({
+            email, password, options: { emailRedirectTo: redirectTo },
+          });
+          if (error) throw error;
+          if (!data.session) return 'confirm-email';
+          const profile = await backend.getMyProfile();
+          set({
+            userId: data.session.user.id,
+            authKind: 'email',
+            profile,
+            onboardingComplete: Boolean(profile?.displayName),
+          });
+          return 'signed-in';
         } finally {
           set({ authBusy: false });
         }

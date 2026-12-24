@@ -37,3 +37,8 @@ yarn-error.*
 coverage/
 .bundle-check/
 junit.xml
+
+# Local Studio output
+/android/
+/ios/
+/dist-studio/

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Alert, Pressable, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { Button, Card, Chip, Screen, Text } from '@/components/ui';
 import { ChallengeRow } from '@/features/challenges/ChallengeRow';
 import { useAsync } from '@/hooks/useAsync';
+import { BACKEND_ENABLED } from '@/data/backend';
 import { repository } from '@/data/repository';
 import { CATEGORIES } from '@/data/seed';
 import { analytics } from '@/services/analytics';
@@ -18,6 +19,7 @@ const STEPS = 4;
 export default function Onboarding() {
   const router = useRouter();
   const { colors } = useTheme();
+  const userId = useSession((s) => s.userId);
   const completeOnboarding = useSession((s) => s.completeOnboarding);
   const join = useParticipation((s) => s.join);
 
@@ -54,6 +56,8 @@ export default function Onboarding() {
       Alert.alert('Ops', (e as Error).message ?? 'Não foi possível continuar.');
     }
   }
+
+  if (BACKEND_ENABLED && !userId) return <Redirect href="/auth" />;
 
   return (
     <Screen contentStyle={{ gap: spacing(5) }}>
